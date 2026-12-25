@@ -1,0 +1,14 @@
+{
+  "name": "DIALFONE",
+  "description": "Phone Wordz: finds the words in a phone number, and turns words into phone numbers",
+  "version": "2.0.1",
+  "tag": "DIALFONE-v2.0.1",
+  "published": "2026-12-25",
+  "setup": "https://github.com/Dialsoft/dialfone-releases/releases/download/DIALFONE-v2.0.1/DIALFONE-v2.0.1-Setup.exe",
+  "setup_size": 384806,
+  "zip": "https://github.com/Dialsoft/dialfone-releases/releases/download/DIALFONE-v2.0.1/DIALFONE-v2.0.1.zip",
+  "zip_size": 129770,
+  "release": "https://github.com/Dialsoft/dialfone-releases/releases/tag/DIALFONE-v2.0.1",
+  "notes": "https://raw.githubusercontent.com/Dialsoft/dialfone-releases/main/RELEASE_NOTES.md",
+  "install": "https://raw.githubusercontent.com/Dialsoft/dialfone-releases/main/INSTALL.TXT"
+}
