@@ -1,0 +1,129 @@
+DIALFONE  Phone Wordz for The Major BBS v10                 Install Guide  v2.0.1
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+Original versions 1.0 to 1.2 (1996 to 1997) by Richard Iglar for Dialsoft.
+
+Phone Wordz finds the words in a phone number, such as DIAL-BBS in 342-5227,
+and turns words into the number that dials them.  It is free: no codes, no
+trial period.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10) on Windows 7 or newer.
+- Nothing else.  Setup adds one entry to Windows Settings > Apps, so you can
+  uninstall it there.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALFONE-v2.0.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new and
+   unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will not
+   continue while the BBS is running.
+4. Add the menu page (below) and start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALFONE-v2.0.1.zip into C:\BBSV10, keeping folders.
+3. Add the menu page (below) and start the BBS.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALFONE.DLL   the module, with its word list inside
+    DIALFONE.MDF   module definition
+    DIALFONE.MSG   options and texts (the BBS builds DIALFONE.MCV from it)
+In C:\BBSV10\DIALFONE:
+    DIALFONE.TXT   this guide          DIALFONE.RLN  release notes
+    DIALWORD.TXT   where the word list comes from, and its license
+    DIALMRG.EXE    keeps your MSG edits when you upgrade
+    DIALUNIN.EXE   uninstaller (installer version only)
+Phone Wordz has no data files, and does not write down the numbers that
+callers look up.
+
+ADD IT TO THE MENU TREE (required)
+In the Menu Tree editor add a module page for "DIALFONE Phone Wordz", for
+example in your Main menu.  The BBS only loads a module while a menu page
+uses it.  If it is missing from the offline Menu Tree editor's pick list, add
+the page with Menu Magician while the BBS is running.
+The page's command string may be N or W, to go straight to "Number to words"
+or "Word to number".
+
+CHECK IT LOADED
+Restart the BBS.  In the audit trail look for DIALFONE LOADED.
+If you see DIALFONE OLD DIALFONE.MSG instead, the DIALFONE.MSG in C:\BBSV10 is
+not the one from this release: install it again.  DIALFONE switches itself
+off rather than risk the BBS.
+
+FOR CALLERS
+    N  Number to words   type 7 digits, or 10 with the area code, with or
+                         without a 1 in front; dashes, spaces and
+                         parentheses are fine.  The best phrases come first.
+                         ENTER then shows every combination, 120 to a page:
+                         ENTER next, B back, or type a page number.
+    W  Word to number    type a word or phrase, such as DIALBBS or
+                         1-800-GET-WORD, and see the number in big digits,
+                         with what else that number spells.
+    I  How it works
+    X  Back
+All at once:  N 555-1234  or  W DIALBBS  in the Phone Wordz menu, or behind
+the letter that chose Phone Wordz in the BBS menu.
+Q is on the 7 key and Z on the 9 key, as on today's phones.  The keys 1 and 0
+have no letters.
+Callers with a RIP terminal can click the choices and the phone keys.
+
+SETTINGS
+All in DIALFONE.MSG (edit with your usual configuration tool, under
+"DIALFONE Phone Wordz").  They take effect when the BBS starts.
+    FONEKEY   key callers need; blank (standard) = every caller
+    SHOLGN    message about Phone Wordz at logon: NO (standard) or YES.
+              Only callers who may use Phone Wordz see it.
+    BESTON    show the best phrases first: YES (standard), or NO to go
+              straight to the list of all combinations
+    BESTMAX   phrases to show for a number: 3 to 36 (standard 36)
+    WORDSET   FULL (standard), about 18,900 words, or COMMON, only the
+              6,000 most used ones
+    SHOWALL   let callers list every combination: YES (standard) or NO
+    HILITE    brighten the combinations with a word of four letters or
+              more: YES (standard) or NO
+    RIPCLICK  mouse for RIP callers: YES (standard) or NO
+Every text on the screen is in DIALFONE.MSG as well.  Keep the %s and %d
+marks, and keep lines at 77 columns or less.  A [letter] in a text becomes a
+clickable choice for RIP callers by itself.
+
+UPGRADING
+The installer keeps a copy of the old files in DIALFONE\BACKUP and merges your
+DIALFONE.MSG edits into the new one.  This includes Phone Wordz 1.2: your
+FONEKEY, SHOLGN and logon message are kept if you had changed them.  Version
+1.2 asked for the key DEMO; version 2 is open to everybody unless you set a
+key.
+Zip users: copy C:\BBSV10\DIALFONE.MSG to C:\BBSV10\DIALFONE\OLD.MSG before
+unzipping, then run in C:\BBSV10:
+    DIALFONE\DIALMRG DIALFONE\OLD.MSG DIALFONE.MSG DIALFONE.MSG
+
+UNINSTALL
+Shut the BBS down and run C:\BBSV10\DIALFONE\DIALUNIN.EXE, then remove the
+module page from the Menu Tree.
+
+THE WORD LIST
+From SCOWL (Spell Checker Oriented Word Lists), Copyright 2000-2011 by Kevin
+Atkinson, plus a few BBS words.  Words that might offend callers were left
+out.  The list of all combinations shows every spelling there is, so callers
+can still come across one there; SHOWALL NO turns that list off.  The notice
+of SCOWL is in DIALWORD.TXT.
+
+TESTING
+Every build runs the test suite before anything is packaged: every word in
+the list found from its own number, every combination of 60 numbers, 4,000
+random numbers whose phrases must dial them, and the real module on a
+stand-in BBS: every page, ANSI and RIP, odd input, and 30,000 random entries.
+
+SOURCES
+    The Major BBS v10 module SDK and Developer's Guide
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    ITU-T Recommendation E.161 (letters on the phone keys)
+    RIPscrip 1.54 (TeleGrafix, 1993)
+    SCOWL word lists by Kevin Atkinson
+
+CREDITS
+    Marc (Dialsoft)          idea, design, testing on a live board
+    Claude (Anthropic AI)    design, code, builds and tests
+    Richard Iglar            Phone Wordz 1.0 to 1.2, 1996 to 1997
